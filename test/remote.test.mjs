@@ -182,6 +182,26 @@ await test("2개씩을 켜면 볼륨과 채널 위아래만 두 번 보낸다", 
   assert.strictEqual(n.calls.length, 1);
 });
 
+await test("채널 번호는 SetChannel 한 번으로 보낸다", async () => {
+  const n = boot({ store: { "nundam-remote": RELAY }, devices: TVS });
+  await n.R.load();
+  n.calls.length = 0; n.notices.length = 0;
+  assert.strictEqual(await n.R.channel("015"), true);
+  assert.strictEqual(n.calls.length, 1);
+  assert.match(n.calls[0].url, /\/v1\.1\/devices\/01-TV\/commands$/);
+  assert.deepStrictEqual(sentBody(n), { command: "SetChannel", parameter: "015", commandType: "command" });
+  assert.strictEqual(n.notices[0], "채널 015 보냈습니다");
+});
+
+await test("채널 번호가 숫자 1~3자리가 아니거나 기기를 고르지 않았으면 보내지 않는다", async () => {
+  const n = boot({ store: { "nundam-remote": RELAY }, devices: TVS });
+  assert.strictEqual(await n.R.channel("7"), false, "기기를 고르기 전");
+  await n.R.load();
+  n.calls.length = 0;
+  for (const bad of ["", "1234", "1a", "-1"]) assert.strictEqual(await n.R.channel(bad), false, bad);
+  assert.strictEqual(n.calls.length, 0);
+});
+
 await test("볼륨과 채널 명령이 없는 종류를 고르면 알려 준다", async () => {
   const n = boot({ store: { "nundam-remote": RELAY },
     devices: { deviceList: [], infraredRemoteList: [{ deviceId: "09-ETC", deviceName: "기타 리모컨", remoteType: "Others" }] } });

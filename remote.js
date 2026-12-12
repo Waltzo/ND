@@ -110,6 +110,18 @@
       function(why){N.notice(name+" 보내지 못했습니다. "+why,6000);return false;});
   }
 
+  /* 채널 번호(숫자 1~3자리)를 스위치봇의 기본 명령 SetChannel 로 한 번에 보냅니다.
+     TV, 셋톱박스, 스트리밍 기기 종류의 리모컨에만 있는 명령입니다. 스위치봇은 신호가 TV 에 먹었는지는 알려 주지 않습니다. */
+  function channel(num){
+    var t=dev();
+    num=String(num);
+    if(!t){N.notice("리모컨 기기를 아직 고르지 않았습니다. 설정 > 리모컨에서 기기를 불러와 골라 주세요",5000);return Promise.resolve(false);}
+    if(!/^\d{1,3}$/.test(num)){N.notice("채널 번호는 숫자 1~3자리로 넣어 주세요",4000);return Promise.resolve(false);}
+    return call("POST","/v1.1/devices/"+encodeURIComponent(t.id)+"/commands",{command:"SetChannel",parameter:num,commandType:"command"})
+      .then(function(){N.notice("채널 "+num+" 보냈습니다",1500,true);return true;},
+        function(why){N.notice("채널 "+num+" 보내지 못했습니다. "+why,6000);return false;});
+  }
+
   /* ---------- 기기 불러오기 ---------- */
   function note(t){var el=$("rbNote");if(el)el.textContent=t}
   function load(){
@@ -163,6 +175,7 @@
       var s=SEND[n];
       list.appendChild(el("div",{"class":"rb__top"},n+" · "+(s.cmd?"기본 명령 "+s.cmd:"학습한 버튼 \""+s.btn+"\"")));
     });
+    list.appendChild(el("div",{"class":"rb__top"},"채널 번호(모스픽 모드) · 기본 명령 SetChannel"));
     box.appendChild(list);
   }
 
@@ -207,6 +220,8 @@
     },
     /* 보낼 수 있는 칸 수(리모컨을 고르기 전에는 0) */
     count:function(){return dev()?SLOTS:0},
+    /* 채널 번호(숫자 1~3자리 문자열)로 바로 가기. 모스픽 모드의 채널 번호 화면이 씁니다 */
+    channel:channel,
     send:send,load:load
   };
   N.render();
