@@ -453,9 +453,10 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   </div>
   <h2 data-input="camera">호출음</h2>
   <div class="field" data-input="camera">
-    <label class="field__top" for="eyeAlarm"><span>눈을 오래 감으면 호출음</span><output id="eyeAlarmOut">3초</output></label>
-    <input type="range" id="eyeAlarm" min="0" max="10" step="1" value="3">
-    <p>눈을 이 시간 넘게 감고 있으면 어느 화면에서든 호출음이 울립니다. 소리를 꺼 두어도 울립니다. 0으로 두면 끕니다.</p>
+    <label class="switch" for="eyeAlarmOn"><span>눈을 오래 감으면 호출음<small>처음에는 꺼져 있습니다</small></span><input type="checkbox" id="eyeAlarmOn"></label>
+    <label class="field__top" for="eyeAlarm"><span>감고 있는 시간</span><output id="eyeAlarmOut">3초</output></label>
+    <input type="range" id="eyeAlarm" min="1" max="10" step="1" value="3">
+    <p>켜 두면 눈을 이 시간 넘게 감고 있을 때 어느 화면에서든 호출음이 울립니다. 소리를 꺼 두어도 울립니다.</p>
   </div>
   </section>
 

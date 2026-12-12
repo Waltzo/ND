@@ -55,18 +55,22 @@
 
   /* 보호자 설정(깜빡임, 호출음). 이 기기에 저장합니다. */
   var SETKEY="nundam-gaze-set";
-  var opt={blinkMin:0.2,blinkMax:1.0,alarm:3,sense:3,blinkSense:3,diag:false};   /* sense: 시선 민감도 1(민감)~5(둔감), blinkSense: 눈 깜빡임 민감도 1(둔감)~5(민감) */
+  /* alarmOn: 눈을 오래 감으면 호출음을 울릴지(처음에는 꺼져 있습니다), alarm: 그때 감고 있어야 하는 시간(초) */
+  var opt={blinkMin:0.2,blinkMax:1.0,alarmOn:false,alarm:3,sense:3,blinkSense:3,diag:false};   /* sense: 시선 민감도 1(민감)~5(둔감), blinkSense: 눈 깜빡임 민감도 1(둔감)~5(민감) */
   try{
     var savedOpt=JSON.parse(localStorage.getItem(SETKEY));
     if(savedOpt)for(var ok in opt)if(typeof savedOpt[ok]===typeof opt[ok])opt[ok]=savedOpt[ok];
   }catch(err){}
+  if(!(opt.alarm>=1))opt.alarm=3;   /* 예전에는 0 이 끔이었습니다. 이제 켜고 끄기는 alarmOn 이 맡습니다 */
+  /* 호출음까지의 시간(초). 꺼져 있으면 0 */
+  function alarmSec(){return opt.alarmOn?opt.alarm:0}
   function saveOpt(){try{localStorage.setItem(SETKEY,JSON.stringify(opt));}catch(err){}}
-  var alarmDet=new C.BlinkDetector({alarmMs:opt.alarm*1000});
+  var alarmDet=new C.BlinkDetector({alarmMs:alarmSec()*1000});
   /* 길게 깜빡임은 2.5초까지. 호출음이 그보다 먼저 울리게 해 두었으면 그 직전까지 */
-  function longMs(){return opt.alarm>0?Math.min(2500,opt.alarm*1000-200):2500}
+  function longMs(){return alarmSec()>0?Math.min(2500,alarmSec()*1000-200):2500}
   function applyOpt(){
     if(opt.blinkMax<opt.blinkMin+0.1)opt.blinkMax=opt.blinkMin+0.1;
-    alarmDet.alarmMs=opt.alarm*1000;
+    alarmDet.alarmMs=alarmSec()*1000;
     var bs=C.blinkSense(opt.blinkSense);
     alarmDet.on=bs.on;alarmDet.off=bs.off;
     if(tracker){tracker.blink.on=bs.on;tracker.blink.off=bs.off;}
@@ -766,7 +770,15 @@
   slider("blinkSense","blinkSense",function(v){return ["","둔감","조금 둔감","보통","조금 민감","민감"][v]||""});
   slider("blinkMin","blinkMin",function(v){return v.toFixed(2)+"초"});
   slider("blinkMax","blinkMax",function(v){return v.toFixed(2)+"초"});
-  slider("eyeAlarm","alarm",function(v){return v?v+"초":"끔"});
+  slider("eyeAlarm","alarm",function(v){return v+"초"});
+  /* 호출음 켜고 끄기. 꺼져 있으면 시간은 고를 수 없습니다 */
+  var alarmChk=document.getElementById("eyeAlarmOn"),alarmEl=document.getElementById("eyeAlarm");
+  function showAlarmOn(){
+    if(alarmChk)alarmChk.checked=opt.alarmOn;
+    if(alarmEl)alarmEl.disabled=!opt.alarmOn;
+  }
+  if(alarmChk)alarmChk.addEventListener("change",function(){opt.alarmOn=alarmChk.checked;alarmDet.reset();applyOpt();saveOpt();showAlarmOn();});
+  showAlarmOn();
   applyOpt();
 
   window.NundamGaze={
