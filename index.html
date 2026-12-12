@@ -393,7 +393,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   <div class="field">
     <p>위쪽 머리줄의 단추로 3*3 모드와 모스픽 모드를 오갑니다. 모스픽 모드에서는 짧은 깜빡임이 점, 긴 깜빡임이 선입니다. 칸에 그려진 대로 깜빡인 뒤 입력 대기 시간(설정 &gt; 눈 깜빡임 민감도) 동안 더 깜빡이지 않으면 그 칸이 들어갑니다. 어느 칸을 보는지는 쓰지 않습니다.</p>
     <p>카메라로 쓸 때는 얼굴과 시선이 화면을 향하고 있을 때의 깜빡임만 받습니다. 코드를 넣기 시작한 뒤에는 그 코드가 끝날 때까지 다시 따지지 않습니다. 눈을 뜬 채 3초 동안 화면을 보지 않으면 쉬기로 들어가고, 화면을 4초 동안 보면 다시 시작합니다.</p>
-    <p>긴 깜빡임 한 번은 글자 화면을 넘깁니다(쌍자음, ㅑ ㅕ ㅛ ㅠ ㅖ ㅒ, 숫자). ㅐ 는 ㅏ ㅣ, ㅔ 는 ㅓ ㅣ, ㅘ 는 ㅗ ㅏ 처럼 모음을 이어 넣으면 합쳐집니다. 리모컨 칸(점 넷, 선 하나)을 넣으면 왼쪽이 리모컨 칸들로 바뀝니다. 같은 코드를 한 번 더 넣으면 글자 화면으로 돌아옵니다. 리모컨 화면에서는 리모컨 칸과 호출만 듣습니다. 리모컨 화면의 번호 칸(선, 점 둘, 선)을 넣으면 채널 번호 화면이 열립니다. 숫자를 3자리까지 넣고 전송(점 둘)을 넣으면 그 채널로 가는 신호를 보내고 리모컨 화면으로 돌아옵니다. 점 하나는 한 자리 지우기이고, 리모컨 칸 코드를 넣으면 보내지 않고 리모컨 화면으로 돌아옵니다. 글자 화면처럼 깜빡임을 멈추고 입력 대기 시간이 지나야 보냅니다. 리모컨 기기는 설정 &gt; 리모컨에서 고릅니다(음소거와 2개씩은 모스픽 리모컨에 없습니다).</p>
+    <p>긴 깜빡임 한 번은 글자 화면을 넘깁니다(쌍자음, ㅑ ㅕ ㅛ ㅠ ㅖ ㅒ, 숫자). ㅐ 는 ㅏ ㅣ, ㅔ 는 ㅓ ㅣ, ㅘ 는 ㅗ ㅏ 처럼 모음을 이어 넣으면 합쳐집니다. 리모컨 칸(점 넷, 선 하나)을 넣으면 왼쪽이 리모컨 칸들로 바뀝니다. 같은 코드를 한 번 더 넣으면 글자 화면으로 돌아옵니다. 리모컨 화면에서는 리모컨 칸과 호출만 듣습니다. 리모컨 화면의 번호 칸(선, 점 둘, 선)을 넣으면 채널 번호 화면이 열립니다. 숫자를 3자리까지 넣고 전송(점 둘)을 넣으면 그 채널로 가는 신호를 보내고 리모컨 화면으로 돌아옵니다. 오른쪽의 지우기(점 하나)는 한 자리를 지우고, 나가기(점 둘, 선 하나)나 리모컨 칸 코드를 넣으면 보내지 않고 리모컨 화면으로 돌아옵니다. 글자 화면처럼 깜빡임을 멈추고 입력 대기 시간이 지나야 보냅니다. 리모컨 기기는 설정 &gt; 리모컨에서 고릅니다(음소거와 2개씩은 모스픽 리모컨에 없습니다).</p>
     <p>칸을 손이나 마우스로 누르면 그 칸이 바로 들어갑니다. 자주 쓰는 단어 화면에서는 코드를 넣으면 그 단어가 문장에 들어가며 바로 읽어 주고, 단어 칸을 손으로 누르면 그 단어를 고칩니다. 오른쪽 아래 쓴 문장 칸은 모스부호를 넣는 단추로, 짧게 누르면 점, 0.6초 넘게 눌렀다 떼면 선입니다. 마우스 입력에서는 스페이스바로도 넣을 수 있습니다.</p>
   </div>
   </section>
@@ -1090,9 +1090,12 @@ function compose(list){
            ["넷플릭스","....","넷플릭스"],["디즈니","...-","디즈니 플러스"]];
   /* 채널 번호 화면: 리모컨 화면에서 번호 칸으로 엽니다. 숫자는 글자 둘째 화면의 숫자 코드 그대로(리모컨 칸의 코드와 겹쳐서 따로 엽니다).
      3자리까지 넣고 전송하면 그 채널로 가는 명령을 한 번 보내고(remote.js 의 channel) 리모컨 화면으로 돌아갑니다.
-     리모컨 칸 코드를 넣으면 보내지 않고 리모컨 화면으로 돌아갑니다. 이 화면에서도 호출은 듣습니다. */
+     나가기나 리모컨 칸 코드를 넣으면 보내지 않고 리모컨 화면으로 돌아갑니다. 한 자리 지우기는 오른쪽 기능 칸의 지우기를 씁니다.
+     이 화면에서도 호출은 듣습니다. */
   var M_CH={k:"chan",lb:"번호",c:"-..-"};
-  var M_C=[{k:"cback",lb:"지우기",c:"."},{k:"csend",lb:"전송",c:".."}];
+  var M_C=[{k:"cexit",lb:"나가기",c:"..-"},{k:"csend",lb:"전송",c:".."}];
+  /* 채널 번호 화면에서도 듣는 기능 칸. 지우기는 번호의 끝자리를 지웁니다 */
+  function fnInChan(f){return fnInRemote(f)||f.k==="back"}
   var CH_MAX=3;
   /* 리모컨 화면에서도 듣는 기능 칸 */
   function fnInRemote(f){return f.k==="bell"||f.k==="remote"}   /* 리모컨 칸을 한 번 더 넣으면 글자 화면으로 */
@@ -1128,7 +1131,7 @@ function compose(list){
     if(mPage==="C"){
       M_B[1].forEach(function(a){m[a[1]]={d:a[0]}});
       M_C.forEach(function(f){m[f.c]=f});
-      M_FN.concat(M_FN2).forEach(function(f){if(f.c&&fnInRemote(f))m[f.c]=f});
+      M_FN.concat(M_FN2).forEach(function(f){if(f.c&&fnInChan(f))m[f.c]=f});
       return m;
     }
     if(mPage==="W")morseWords().forEach(function(a){if(a[0])m[a[1]]={word:a[0]}});
@@ -1161,8 +1164,8 @@ function compose(list){
   function morseDo(code,tap){
     var a=morseMap()[code],text=compose(list);
     if(!tap)autoGap(!!a);
-    /* 쓸 수 없는 칸: 쓴 글이 없을 때의 need 칸, 채널 번호가 다 찼을 때의 숫자, 번호가 비었을 때의 지우기와 전송 */
-    if(!a||(a.need&&!text)||(a.d&&chan.length>=CH_MAX)||((a.k==="cback"||a.k==="csend")&&!chan)){tick(220,0.25);morseRender();return;}
+    /* 쓸 수 없는 칸: 쓴 글이 없을 때의 need 칸(채널 번호 화면에서는 번호가 비었을 때의 지우기), 번호가 다 찼을 때의 숫자, 번호가 비었을 때의 전송 */
+    if(!a||(a.need&&!(mPage==="C"?chan:text))||(a.d&&chan.length>=CH_MAX)||(a.k==="csend"&&!chan)){tick(220,0.25);morseRender();return;}
     if(a.ch){
       /* 모음을 이어서 넣으면 합칩니다(3*3 모드와 같습니다): ㅗ ㅏ 는 ㅘ, ㅜ ㅓ 는 ㅝ */
       var prev=list[list.length-1],j=JUNG.indexOf(a.ch)>=0&&prev?VJOIN[prev+a.ch]:null;
@@ -1175,7 +1178,7 @@ function compose(list){
     }
     else if(a.k==="page")mPage=mPage===0?1:0;              /* 단어 화면에서는 글자 첫 화면으로 */
     else if(a.k==="words")mPage="W";
-    else if(a.k==="back")list.pop();
+    else if(a.k==="back"){if(mPage==="C")chan=chan.slice(0,-1);else list.pop();}
     else if(a.k==="space")list.push(" ");
     else if(a.k==="clear")list=[];
     else if(a.k==="bell")alarm();
@@ -1186,7 +1189,7 @@ function compose(list){
     else if(a.k==="remote"){mPage=mPage==="R"?0:"R";chan="";}   /* 리모컨 화면을 열고 닫습니다. 채널 번호 화면에서는 리모컨 화면으로 */
     else if(a.k==="chan"){mPage="C";chan="";}
     else if(a.d)chan+=a.d;
-    else if(a.k==="cback")chan=chan.slice(0,-1);
+    else if(a.k==="cexit"){chan="";mPage="R";}
     else if(a.k==="csend"){
       /* 채널 번호를 보내고 리모컨 화면으로 돌아갑니다 */
       var RC=window.NundamRemote;
@@ -1233,7 +1236,7 @@ function compose(list){
     function fns(a){
       return a.map(function(f){
         if(f.k==="set")return key("",f.lb,"",false,"button","mzSet");
-        return key("",f.lb,f.c,mPage==="R"||mPage==="C"?!fnInRemote(f):(!!f.need&&!text));
+        return key("",f.lb,f.c,mPage==="R"?!fnInRemote(f):(mPage==="C"?(f.k==="back"?!chan:!fnInChan(f)):(!!f.need&&!text)));
       }).join("");
     }
     var left;
@@ -1243,10 +1246,10 @@ function compose(list){
       if(R&&R.all)R.all().forEach(function(x){ok[x.label]=x.ready});
       left=grp(M_R,3,5,M_R.map(function(x){return key("",x[0],x[1],!ok[x[2]])}).join("")+key("",M_CH.lb,M_CH.c,!(R&&R.count())));
     }else if(mPage==="C"){
-      /* 3칸씩 4줄: 1~9, 그 아래 지우기 0 전송. 번호가 다 차면 숫자를, 비어 있으면 지우기와 전송을 흐리게 */
+      /* 3칸씩 4줄: 1~9, 그 아래 나가기 0 전송. 번호가 다 차면 숫자를, 비어 있으면 전송을 흐리게 */
       var dg=M_B[1],full=chan.length>=CH_MAX;
       function digit(x){return key(x[0],"",x[1],full)}
-      left=grp(dg,3,4,dg.slice(0,9).map(digit).join("")+key("",M_C[0].lb,M_C[0].c,!chan)+digit(dg[9])+key("",M_C[1].lb,M_C[1].c,!chan));
+      left=grp(dg,3,4,dg.slice(0,9).map(digit).join("")+key("",M_C[0].lb,M_C[0].c)+digit(dg[9])+key("",M_C[1].lb,M_C[1].c,!chan));
     }else if(mPage==="W"){
       var w=morseWords();
       /* 3칸씩 4줄. 손으로 누르면 고치기(data-w), 코드를 넣으면 문장에 넣고 읽어 줍니다 */
